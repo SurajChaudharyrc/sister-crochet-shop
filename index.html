@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sister's Crochet Boutique</title>
+    <style>
+        :root {
+            --primary-color: #fdf6f0; /* Creamy background */
+            --accent-color: #d4a373;   /* Yarn brown */
+            --text-color: #5b4636;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* The Animated Yarn Ball */
+        #yarn-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 80px;
+            z-index: 1000;
+            transition: transform 0.1s linear;
+        }
+
+        /* Content Sections */
+        section {
+            padding: 100px 20px;
+            text-align: center;
+            min-height: 60vh;
+        }
+
+        .tracker-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 2px dashed var(--accent-color);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        /* Simple placeholder for images */
+        .product-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .product { width: 150px; height: 150px; background: #eee; border-radius: 10px; line-height: 150px;}
+
+    </style>
+</head>
+<body>
+
+    <section>
+        <h1>🧶 Sister's Crochet Magic</h1>
+        <p>Handmade with love in the college dorms.</p>
+        <div class="product-grid">
+            <div class="product">🌹 Roses</div>
+            <div class="product">🌷 Tulips</div>
+            <div class="product">🔑 Keychains</div>
+        </div>
+    </section>
+
+    <section id="status">
+        <div class="tracker-card">
+            <h2>Current Workload 🧶</h2>
+            <p><strong>Active Projects:</strong> 3 / 5 Slots Full</p>
+            <p><strong>Estimated Wait:</strong> 4-5 Days</p>
+            <div style="background: #e0e0e0; border-radius: 10px; width: 200px; height: 10px; margin: auto;">
+                <div style="background: var(--accent-color); width: 60%; height: 100%; border-radius: 10px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Ready to order?</h2>
+        <p>Advance payment via UPI. Chat with me on WhatsApp to confirm!</p>
+        <a href="https://wa.me/91XXXXXXXXXX?text=Hi! I saw your crochet website and want to order..." class="btn-whatsapp">
+            Order on WhatsApp
+        </a>
+    </section>
+
+    <div id="yarn-container">
+        <svg viewBox="0 0 100 100" width="80" height="80">
+            <circle cx="50" cy="50" r="40" fill="#d4a373" />
+            <path id="yarn-string" d="M 50 90 Q 50 150 50 200" stroke="#d4a373" stroke-width="5" fill="none" />
+            <text x="30" y="55" fill="white" style="font-size: 10px; font-weight: bold;">YARN</text>
+        </svg>
+    </div>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const yarn = document.getElementById('yarn-container');
+            const scrollPercent = window.scrollY / (document.body.offsetHeight - window.innerHeight);
+            
+            // Rotate the ball as you scroll
+            const rotation = scrollPercent * 1000;
+            yarn.style.transform = `rotate(${rotation}deg)`;
+            
+            // Optional: Move the ball slightly or "unravel" things
+        });
+    </script>
+</body>
+</html>
